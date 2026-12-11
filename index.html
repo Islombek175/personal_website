@@ -1,10 +1,21 @@
 <!DOCTYPE html>
-<html lang="uz" class="scroll-smooth">
+<html lang="uz" data-theme="dark" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Islambek Matkarimov | Personal Portfolio</title>
+    <!-- Initialize saved theme before render to avoid flash -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('site_theme');
+                if (savedTheme === 'light' || savedTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', savedTheme);
+                }
+            } catch (e) { }
+        })();
+    </script>
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="apple-touch-icon" href="images/favicon.svg">
@@ -12,237 +23,215 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Playfair Display (serif) + Plus Jakarta Sans (sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="main.css">
 </head>
 
-<body
-    class="bg-[#050811] text-slate-100 font-sans antialiased min-h-screen relative overflow-x-hidden selection:bg-brand-500 selection:text-white">
+<body class="font-sans antialiased min-h-screen relative overflow-x-hidden">
 
-    <div class="glow-bg w-[500px] h-[500px] bg-brand-500 top-[-100px] left-[-100px] animate-pulse-slow"></div>
-    <div class="glow-bg w-[600px] h-[600px] bg-accent-purple top-[40%] right-[-150px] animate-pulse-slow"
-        style="animation-delay: 2s;"></div>
-    <div class="glow-bg w-[450px] h-[450px] bg-accent-cyan bottom-[5%] left-[20%] animate-pulse-slow"
-        style="animation-delay: 1s;"></div>
+    <!-- Subtle warm ambient glow at top -->
+    <div class="cozy-ambient"></div>
 
-    <header id="navbar"
-        class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-[#050811]/85 border-b border-slate-800/60 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3 group">
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2.5 group">
                 <div
-                    class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 via-cyan-500 to-accent-purple p-[2px] transition-transform duration-300 group-hover:scale-105">
-                    <div
-                        class="w-full h-full bg-[#090d16] rounded-[10px] flex items-center justify-center font-bold text-brand-400 text-lg">
-                        I
-                    </div>
+                    class="w-9 h-9 rounded-xl cozy-subcard flex items-center justify-center font-serif font-semibold text-accent text-lg">
+                    I
                 </div>
-                <span
-                    class="font-extrabold text-xl tracking-tight text-white group-hover:text-brand-400 transition-colors">
-                    Islambek<span class="text-brand-400">.dev</span>
+                <span class="font-semibold text-base tracking-tight text-ink">
+                    Islambek<span class="text-accent font-serif italic">.dev</span>
                 </span>
             </a>
 
             <!-- Desktop Nav Links -->
-            <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium text-slate-300">
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
                 <!-- Language Switcher -->
-                <div
-                    class="lang-switch-container mr-1 p-0.5 rounded-xl bg-slate-900/90 border border-slate-700/70 flex items-center shadow-inner">
+                <div class="lang-switch-container mr-1.5 p-0.5 rounded-lg flex items-center">
                     <button type="button" data-lang="uz"
-                        class="lang-btn active flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200">
-                        <img src="https://flagcdn.com/w20/uz.png" srcset="https://flagcdn.com/w40/uz.png 2x" width="18"
-                            height="12" alt="Uzbekistan" class="rounded-[2px] object-cover shadow-sm">
+                        class="lang-btn active flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors duration-200">
+                        <img src="https://flagcdn.com/w20/uz.png" srcset="https://flagcdn.com/w40/uz.png 2x" width="16"
+                            height="11" alt="Uzbekistan" class="rounded-[2px] object-cover">
                         <span>UZ</span>
                     </button>
                     <button type="button" data-lang="en"
-                        class="lang-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all duration-200">
-                        <img src="https://flagcdn.com/w20/gb.png" srcset="https://flagcdn.com/w40/gb.png 2x" width="18"
-                            height="12" alt="United Kingdom" class="rounded-[2px] object-cover shadow-sm">
+                        class="lang-btn flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors duration-200">
+                        <img src="https://flagcdn.com/w20/gb.png" srcset="https://flagcdn.com/w40/gb.png 2x" width="16"
+                            height="11" alt="United Kingdom" class="rounded-[2px] object-cover">
                         <span>EN</span>
                     </button>
                 </div>
 
-                <a href="#hero" data-i18n="nav_hero"
-                    class="nav-link px-3 py-2 rounded-lg hover:text-brand-400 hover:bg-slate-800/50 transition-all">
+                <!-- Theme Toggle -->
+                <button type="button"
+                    class="theme-toggle-btn mr-2 w-8 h-8 rounded-lg flex items-center justify-center focus:outline-none"
+                    aria-label="Toggle light/dark mode" title="Toggle theme">
+                    <i class="theme-icon fa-solid fa-sun text-xs"></i>
+                </button>
+
+                <a href="#hero" data-i18n="nav_hero" class="nav-link px-3 py-1.5 rounded-lg transition-colors">
                     Hero</a>
-                <a href="#about" data-i18n="nav_about"
-                    class="nav-link px-3 py-2 rounded-lg hover:text-brand-400 hover:bg-slate-800/50 transition-all">
+                <a href="#about" data-i18n="nav_about" class="nav-link px-3 py-1.5 rounded-lg transition-colors">
                     Men Haqimda</a>
-                <a href="#skills" data-i18n="nav_skills"
-                    class="nav-link px-3 py-2 rounded-lg hover:text-brand-400 hover:bg-slate-800/50 transition-all">
+                <a href="#skills" data-i18n="nav_skills" class="nav-link px-3 py-1.5 rounded-lg transition-colors">
                     Ko'nikmalar</a>
-                <a href="#projects" data-i18n="nav_projects"
-                    class="nav-link px-3 py-2 rounded-lg hover:text-brand-400 hover:bg-slate-800/50 transition-all">
+                <a href="#projects" data-i18n="nav_projects" class="nav-link px-3 py-1.5 rounded-lg transition-colors">
                     Loyihalar</a>
                 <a href="#education" data-i18n="nav_education"
-                    class="nav-link px-3 py-2 rounded-lg hover:text-brand-400 hover:bg-slate-800/50 transition-all">
+                    class="nav-link px-3 py-1.5 rounded-lg transition-colors">
                     Ta'lim va Yutuqlar</a>
                 <a href="#contact" data-i18n="nav_contact"
-                    class="nav-link px-3.5 py-2 rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/30 hover:bg-brand-500 hover:text-white transition-all font-semibold">
+                    class="nav-link btn-nav-contact ml-1 px-3.5 py-1.5 rounded-lg font-semibold">
                     Aloqa</a>
             </nav>
 
-            <!-- Mobile Toggle -->
-            <button id="mobile-menu-btn"
-                class="md:hidden p-2.5 text-slate-300 hover:text-white rounded-lg bg-slate-900 border border-slate-800 focus:outline-none"
-                aria-label="Toggle Menu">
-                <i class="fa-solid fa-bars text-lg"></i>
-            </button>
+            <!-- Mobile Controls (Theme Toggle + Menu) -->
+            <div class="md:hidden flex items-center gap-2">
+                <button type="button"
+                    class="theme-toggle-btn w-9 h-9 rounded-lg flex items-center justify-center focus:outline-none"
+                    aria-label="Toggle light/dark mode" title="Toggle theme">
+                    <i class="theme-icon fa-solid fa-sun text-sm"></i>
+                </button>
+                <button id="mobile-menu-btn"
+                    class="theme-toggle-btn w-9 h-9 rounded-lg flex items-center justify-center focus:outline-none"
+                    aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#090d16]/95 border-b border-slate-800 px-4 py-4 space-y-2">
+        <div id="mobile-menu" class="hidden md:hidden px-5 py-4 space-y-1.5">
             <!-- Mobile Language Switcher -->
-            <div
-                class="lang-switch-container mb-2 p-1 rounded-xl bg-slate-900 border border-slate-700/70 flex items-center justify-center gap-1">
+            <div class="lang-switch-container mb-3 p-1 rounded-xl flex items-center justify-center gap-1">
                 <button type="button" data-lang="uz"
-                    class="lang-btn active flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold transition-all">
-                    <img src="https://flagcdn.com/w20/uz.png" srcset="https://flagcdn.com/w40/uz.png 2x" width="18"
-                        height="12" alt="Uzbekistan" class="rounded-[2px] object-cover shadow-sm">
+                    class="lang-btn active flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                    <img src="https://flagcdn.com/w20/uz.png" srcset="https://flagcdn.com/w40/uz.png 2x" width="16"
+                        height="11" alt="Uzbekistan" class="rounded-[2px] object-cover">
                     <span>O'zbekcha</span>
                 </button>
                 <button type="button" data-lang="en"
-                    class="lang-btn flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold transition-all">
-                    <img src="https://flagcdn.com/w20/gb.png" srcset="https://flagcdn.com/w40/gb.png 2x" width="18"
-                        height="12" alt="United Kingdom" class="rounded-[2px] object-cover shadow-sm">
+                    class="lang-btn flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                    <img src="https://flagcdn.com/w20/gb.png" srcset="https://flagcdn.com/w40/gb.png 2x" width="16"
+                        height="11" alt="United Kingdom" class="rounded-[2px] object-cover">
                     <span>English</span>
                 </button>
             </div>
 
             <a href="#hero" data-i18n="nav_hero_mob"
-                class="mobile-link block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-brand-400">
+                class="mobile-link block px-3.5 py-2 rounded-lg text-sm text-body-ink hover:text-ink">
                 Hero (Bosh Qism)</a>
             <a href="#about" data-i18n="nav_about"
-                class="mobile-link block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-brand-400">
+                class="mobile-link block px-3.5 py-2 rounded-lg text-sm text-body-ink hover:text-ink">
                 Men Haqimda</a>
             <a href="#skills" data-i18n="nav_skills"
-                class="mobile-link block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-brand-400">
+                class="mobile-link block px-3.5 py-2 rounded-lg text-sm text-body-ink hover:text-ink">
                 Ko'nikmalar</a>
             <a href="#projects" data-i18n="nav_projects"
-                class="mobile-link block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-brand-400">
+                class="mobile-link block px-3.5 py-2 rounded-lg text-sm text-body-ink hover:text-ink">
                 Loyihalar</a>
             <a href="#education" data-i18n="nav_education_mob"
-                class="mobile-link block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-brand-400">
+                class="mobile-link block px-3.5 py-2 rounded-lg text-sm text-body-ink hover:text-ink">
                 Ta'lim va Yutuqlar</a>
             <a href="#contact" data-i18n="nav_contact"
-                class="mobile-link block px-4 py-2.5 rounded-lg text-brand-400 font-semibold bg-brand-500/10 border border-brand-500/20">
+                class="mobile-link btn-nav-contact block px-3.5 py-2 rounded-lg text-sm font-semibold">
                 Aloqa</a>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20 space-y-24 relative z-10">
+    <main class="max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-20 space-y-20 relative z-10">
 
         <!-- Hero Section -->
-        <section id="hero" class="pt-8 md:pt-16 pb-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <section id="hero" class="pt-6 md:pt-12 pb-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     <div
-                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-brand-500/30 text-brand-400 text-xs sm:text-sm font-semibold tracking-wide">
-                        <span class="w-2 h-2 rounded-full bg-brand-400 animate-ping"></span>
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full cozy-pill text-accent text-xs font-medium tracking-wider uppercase">
+                        <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
                         <span data-i18n="hero_badge">HERO • BOSH QISM</span>
                     </div>
 
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                    <h1
+                        class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-ink leading-[1.12]">
                         <span data-i18n="hero_title_prefix">Salom, men </span><span
-                            class="gradient-text">Islambek</span>
+                            class="italic text-accent">Islambek</span>
                     </h1>
 
-                    <p data-i18n="hero_role" class="text-lg sm:text-xl font-medium text-cyan-400/90">
+                    <p data-i18n="hero_role" class="text-base sm:text-lg font-medium text-secondary-ink">
                         Full-Stack Dasturchi &amp; Muhandislikka Qiziquvchi
                     </p>
 
-                    <div
-                        class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-md relative overflow-hidden group">
-                        <div
-                            class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-brand-400 to-accent-purple">
-                        </div>
-                        <p data-i18n="hero_quote" class="text-slate-300 italic text-base sm:text-lg">
+                    <blockquote class="pl-4 sm:pl-5 py-1 border-l-2 text-left max-w-xl mx-auto lg:mx-0"
+                        style="border-color: var(--accent-border);">
+                        <p data-i18n="hero_quote" class="text-body-ink italic text-sm sm:text-base leading-relaxed">
                             "Zamonaviy texnologiyalar va sun'iy intellekt orqali hayotni yengillashtiruvchi mukammal
                             raqamli yechimlar yarataman."
                         </p>
-                    </div>
+                    </blockquote>
 
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
                         <a href="#projects"
-                            class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-500 via-cyan-500 to-blue-600 text-white font-bold hover:shadow-lg hover:shadow-brand-500/25 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2">
-                            <i class="fa-solid fa-rocket text-sm"></i>
+                            class="btn-primary-cozy px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2">
                             <span data-i18n="hero_btn_projects">Loyihalarni ko'rish</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
                         <a href="#contact"
-                            class="px-6 py-3.5 rounded-xl glass-card text-slate-200 font-semibold hover:text-white hover:bg-slate-800 transition-all flex items-center gap-2 border border-slate-700">
-                            <i class="fa-solid fa-paper-plane text-sm text-brand-400"></i>
+                            class="px-5 py-2.5 rounded-xl cozy-card text-ink text-sm font-medium hover:text-accent transition-colors flex items-center gap-2">
+                            <i class="fa-regular fa-envelope text-xs text-accent"></i>
                             <span data-i18n="hero_btn_contact">Bog'lanish</span>
                         </a>
                     </div>
                 </div>
 
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 animate-float">
-                        <div
-                            class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-brand-500 via-accent-cyan to-accent-purple opacity-70 blur-xl animate-pulse">
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="cozy-card w-full max-w-[300px] rounded-3xl p-6 text-center space-y-4">
+                        <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-2xl overflow-hidden border cozy-divider">
+                            <img src="images/my_photo.jpg" alt="Islambek Matkarimov" class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/150x150/1d1a17/e6c89a?text=I'">
                         </div>
-
-                        <div class="gradient-border relative w-full h-full shadow-2xl">
-                            <div
-                                class="w-full h-full p-4 flex flex-col items-center justify-center text-center space-y-4">
-                                <div
-                                    class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border border-slate-700/80 shadow-inner">
-                                    <img src="images/my_photo.jpg" alt="Islambek Matkarimov"
-                                        class="w-full h-full object-cover"
-                                        onerror="this.src='https://placehold.co/150x150/134e4a/2dd4bf?text=I'">
-                                </div>
-                                <div>
-                                    <h3 class="text-white font-bold text-lg">Islambek Developer</h3>
-                                    <p data-i18n="avatar_location" class="text-xs text-slate-400 mt-1">Xiva, O'zbekiston
-                                    </p>
-                                </div>
-                                <div class="flex gap-2">
-                                    <span
-                                        class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/20">Web
-                                        Dev</span>
-                                    <span
-                                        class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-accent-purple/10 text-accent-purple border border-accent-purple/20">AI
-                                        Integration</span>
-                                </div>
-                            </div>
+                        <div class="space-y-1">
+                            <h3 class="font-serif text-ink font-semibold text-xl">Islambek Matkarimov</h3>
+                            <p data-i18n="avatar_location" class="text-xs text-muted-ink">Xiva, O'zbekiston</p>
+                        </div>
+                        <div class="flex items-center justify-center gap-2 pt-1">
+                            <span
+                                class="px-2.5 py-1 rounded-full text-[11px] font-medium cozy-pill text-secondary-ink">Web
+                                Dev</span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium badge-soft-accent">AI
+                                Integration</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- About Section -->
         <section id="about" class="scroll-mt-24">
-            <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-bl-full pointer-events-none"></div>
-
-                <div class="flex items-center gap-3 mb-6">
-                    <div
-                        class="w-10 h-10 rounded-xl bg-brand-500/20 border border-brand-500/40 flex items-center justify-center text-brand-400 text-lg">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
-                    <div>
-                        <span data-i18n="about_badge"
-                            class="text-xs font-bold text-brand-400 tracking-wider uppercase">BO'LIM 2</span>
-                        <h2 data-i18n="about_title" class="text-2xl sm:text-3xl font-extrabold text-white">Men haqimda
-                        </h2>
-                    </div>
+            <div class="cozy-card rounded-3xl p-6 sm:p-10 space-y-6">
+                <div class="space-y-1 border-b cozy-divider pb-5">
+                    <span data-i18n="about_badge"
+                        class="text-[11px] font-semibold text-accent tracking-[0.14em] uppercase">MEN HAQIMDA</span>
+                    <h2 data-i18n="about_title" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Men
+                        haqimda</h2>
                 </div>
 
-                <div class="space-y-4 text-slate-300 text-base sm:text-lg leading-relaxed max-w-4xl">
-                    <p class="p-4 rounded-xl bg-slate-900/50 border border-slate-800/80">
-                        <span data-i18n="about_item1_label" class="text-white font-semibold">1. Kimman:</span> <span
-                            data-i18n="about_item1_text">Men O'zbekistondagi 11-sinf o'quvchisiman va dasturlash hamda
+                <div class="space-y-4 text-body-ink text-sm sm:text-base leading-relaxed">
+                    <p class="p-4 sm:p-5 rounded-2xl cozy-subcard">
+                        <span data-i18n="about_item1_label" class="text-ink font-semibold">1. Kimman:</span>
+                        <span data-i18n="about_item1_text">Men O'zbekistondagi 11-sinf o'quvchisiman va dasturlash hamda
                             zamonaviy texnologiyalarga katta qiziqish bildiraman. Telegram botlaridan tortib
                             veb-ilovalargacha bo'lgan turli raqamli mahsulotlarni yaratishni yoqtiraman. Men uchun
                             dasturlash shunchaki kod yozish emas, balki muammolarga yechim topish, yangi g'oyalarni
                             sinab ko'rish va amaliy tajriba orqali o'rganishdir.</span>
                     </p>
-                    <p class="p-4 rounded-xl bg-slate-900/50 border border-slate-800/80">
-                        <span data-i18n="about_item2_label" class="text-white font-semibold">2. Nimaga qiziqaman:</span>
+                    <p class="p-4 sm:p-5 rounded-2xl cozy-subcard">
+                        <span data-i18n="about_item2_label" class="text-ink font-semibold">2. Nimaga qiziqaman:</span>
                         <span data-i18n="about_item2_text">Men, ayniqsa, veb-dasturlash, sun'iy intellekt, jarayonlarni
                             avtomatlashtirish va foydalanish uchun qulay interfeyslar yaratishga qiziqaman. Bundan
                             tashqari, yangi g'oyalarni o'rganish, tanlovlarda o'zimni sinab ko'rish va olgan
@@ -250,9 +239,9 @@
                             3-o'rinni egallashim texnologiyalar olamidagi rivojlanish yo'limda muhim tajribalardan biri
                             bo'ldi.</span>
                     </p>
-                    <p class="p-4 rounded-xl bg-slate-900/50 border border-slate-800/80">
-                        <span data-i18n="about_item3_label" class="text-white font-semibold">3. Maqsadim:</span> <span
-                            data-i18n="about_item3_text">Maqsadim — xalqaro universitetlardan birida kompyuter fanlari
+                    <p class="p-4 sm:p-5 rounded-2xl cozy-subcard">
+                        <span data-i18n="about_item3_label" class="text-ink font-semibold">3. Maqsadim:</span>
+                        <span data-i18n="about_item3_text">Maqsadim — xalqaro universitetlardan birida kompyuter fanlari
                             yo'nalishida tahsil olish, texnologiyalar haqidagi bilimlarimni chuqurlashtirish va foydali
                             g'oyalar ustida ishlaydigan insonlar bilan hamkorlik qilish. Kelajakda odamlarning hayotini
                             yaxshilashga xizmat qiladigan raqamli mahsulotlar yaratish va jamiyat uchun foydali
@@ -262,539 +251,489 @@
             </div>
         </section>
 
-        <section id="skills" class="scroll-mt-24">
-            <div class="space-y-6">
-                <div class="flex items-center gap-3">
+        <!-- Skills Section -->
+        <section id="skills" class="scroll-mt-24 space-y-6">
+            <div class="space-y-1">
+                <span data-i18n="skills_badge"
+                    class="text-[11px] font-semibold text-accent tracking-[0.14em] uppercase">TEXNOLOGIYALAR</span>
+                <h2 data-i18n="skills_title" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+                    Ko'nikmalar</h2>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                <div class="cozy-card p-4 rounded-2xl flex items-center gap-3.5">
                     <div
-                        class="w-10 h-10 rounded-xl bg-accent-cyan/20 border border-accent-cyan/40 flex items-center justify-center text-accent-cyan text-lg">
-                        <i class="fa-solid fa-wrench"></i>
+                        class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center tone-terra text-lg shrink-0">
+                        <i class="fa-brands fa-html5"></i>
                     </div>
                     <div>
-                        <span data-i18n="skills_badge"
-                            class="text-xs font-bold text-accent-cyan tracking-wider uppercase">BO'LIM 3</span>
-                        <h2 data-i18n="skills_title" class="text-2xl sm:text-3xl font-extrabold text-white">Ko'nikmalar
-                        </h2>
+                        <h4 class="text-ink font-semibold text-sm">HTML5</h4>
+                        <p data-i18n="skill_html_desc" class="text-xs text-muted-ink">Semantik UI</p>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                <div class="cozy-card p-4 rounded-2xl flex items-center gap-3.5">
                     <div
-                        class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group hover:bg-slate-800/80 transition-all">
-                        <div
-                            class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-500 text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fa-brands fa-html5"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">HTML5</h4>
-                            <p data-i18n="skill_html_desc" class="text-xs text-slate-400">Semantik UI</p>
-                        </div>
+                        class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center tone-sky text-lg shrink-0">
+                        <i class="fa-brands fa-css3-alt"></i>
                     </div>
-
-                    <div
-                        class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group hover:bg-slate-800/80 transition-all">
-                        <div
-                            class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fa-brands fa-css3-alt"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">CSS3 / Tailwind</h4>
-                            <p data-i18n="skill_css_desc" class="text-xs text-slate-400">Responsive Style</p>
-                        </div>
+                    <div>
+                        <h4 class="text-ink font-semibold text-sm">CSS3 / Tailwind</h4>
+                        <p data-i18n="skill_css_desc" class="text-xs text-muted-ink">Responsive Style</p>
                     </div>
+                </div>
 
+                <div class="cozy-card p-4 rounded-2xl flex items-center gap-3.5">
                     <div
-                        class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group hover:bg-slate-800/80 transition-all">
-                        <div
-                            class="w-12 h-12 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-yellow-400 text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fa-brands fa-js"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">JavaScript</h4>
-                            <p data-i18n="skill_js_desc" class="text-xs text-slate-400">ES6+ &amp; Logic</p>
-                        </div>
+                        class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center tone-gold text-lg shrink-0">
+                        <i class="fa-brands fa-js"></i>
                     </div>
-
-                    <div
-                        class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group hover:bg-slate-800/80 transition-all">
-                        <div
-                            class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fa-brands fa-react"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">ReactJS</h4>
-                            <p data-i18n="skill_react_desc" class="text-xs text-slate-400">UI Components</p>
-                        </div>
+                    <div>
+                        <h4 class="text-ink font-semibold text-sm">JavaScript</h4>
+                        <p data-i18n="skill_js_desc" class="text-xs text-muted-ink">ES6+ &amp; Logic</p>
                     </div>
+                </div>
 
+                <div class="cozy-card p-4 rounded-2xl flex items-center gap-3.5">
                     <div
-                        class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group hover:bg-slate-800/80 transition-all">
-                        <div
-                            class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fa-brands fa-node-js"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">Node.js</h4>
-                            <p data-i18n="skill_node_desc" class="text-xs text-slate-400">Backend API</p>
-                        </div>
+                        class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center tone-cyan text-lg shrink-0">
+                        <i class="fa-brands fa-react"></i>
                     </div>
-
-                    <div
-                        class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group hover:bg-slate-800/80 transition-all">
-                        <div
-                            class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fa-brands fa-figma"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">Figma</h4>
-                            <p data-i18n="skill_figma_desc" class="text-xs text-slate-400">UI/UX Prototype</p>
-                        </div>
+                    <div>
+                        <h4 class="text-ink font-semibold text-sm">ReactJS</h4>
+                        <p data-i18n="skill_react_desc" class="text-xs text-muted-ink">UI Components</p>
                     </div>
+                </div>
 
+                <div class="cozy-card p-4 rounded-2xl flex items-center gap-3.5">
                     <div
-                        class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group hover:bg-slate-800/80 transition-all">
-                        <div
-                            class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fa-brands fa-git-alt"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">Git &amp; GitHub</h4>
-                            <p data-i18n="skill_git_desc" class="text-xs text-slate-400">Version Control</p>
-                        </div>
+                        class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center tone-sage text-lg shrink-0">
+                        <i class="fa-brands fa-node-js"></i>
                     </div>
+                    <div>
+                        <h4 class="text-ink font-semibold text-sm">Node.js</h4>
+                        <p data-i18n="skill_node_desc" class="text-xs text-muted-ink">Backend API</p>
+                    </div>
+                </div>
 
+                <div class="cozy-card p-4 rounded-2xl flex items-center gap-3.5">
                     <div
-                        class="glass-card p-4 rounded-2xl flex items-center gap-3.5 group hover:bg-slate-800/80 transition-all">
-                        <div
-                            class="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400 text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-database"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">MongoDB / SQL</h4>
-                            <p data-i18n="skill_db_desc" class="text-xs text-slate-400">Ma'lumotlar bazasi</p>
-                        </div>
+                        class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center tone-plum text-lg shrink-0">
+                        <i class="fa-brands fa-figma"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-ink font-semibold text-sm">Figma</h4>
+                        <p data-i18n="skill_figma_desc" class="text-xs text-muted-ink">UI/UX Prototype</p>
+                    </div>
+                </div>
+
+                <div class="cozy-card p-4 rounded-2xl flex items-center gap-3.5">
+                    <div
+                        class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center tone-rose text-lg shrink-0">
+                        <i class="fa-brands fa-git-alt"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-ink font-semibold text-sm">Git &amp; GitHub</h4>
+                        <p data-i18n="skill_git_desc" class="text-xs text-muted-ink">Version Control</p>
+                    </div>
+                </div>
+
+                <div class="cozy-card p-4 rounded-2xl flex items-center gap-3.5">
+                    <div
+                        class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center tone-teal text-lg shrink-0">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-ink font-semibold text-sm">MongoDB / SQL</h4>
+                        <p data-i18n="skill_db_desc" class="text-xs text-muted-ink">Ma'lumotlar bazasi</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="projects" class="scroll-mt-24">
-            <div class="space-y-6">
-                <div class="flex items-center gap-3">
-                    <div
-                        class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-lg">
-                        <i class="fa-solid fa-folder-open"></i>
-                    </div>
-                    <div>
-                        <span data-i18n="projects_badge"
-                            class="text-xs font-bold text-amber-400 tracking-wider uppercase">BO'LIM 4</span>
-                        <h2 data-i18n="projects_title" class="text-2xl sm:text-3xl font-extrabold text-white">Loyihalar
-                        </h2>
-                    </div>
-                </div>
+        <!-- Projects Section -->
+        <section id="projects" class="scroll-mt-24 space-y-6">
+            <div class="space-y-1">
+                <span data-i18n="projects_badge"
+                    class="text-[11px] font-semibold text-accent tracking-[0.14em] uppercase">TANLANGAN ISHLAR</span>
+                <h2 data-i18n="projects_title" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+                    Loyihalar</h2>
+            </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                    <!-- Project 1: BemorOvozi (New) -->
-                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
-                        <div class="p-6 space-y-4">
+                <!-- Project 1: BemorOvozi -->
+                <div class="cozy-card rounded-2xl p-6 flex flex-col justify-between gap-6 group">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
                             <div
-                                class="h-40 rounded-xl bg-gradient-to-br from-emerald-900/60 to-slate-900 border border-slate-700/60 flex items-center justify-center text-emerald-400 text-4xl relative overflow-hidden group-hover:scale-[1.02] transition-transform">
+                                class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center tone-sage text-base">
                                 <i class="fa-solid fa-heart-pulse"></i>
-                                <span
-                                    class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">HealthTech</span>
                             </div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">
-                                    BemorOvozi</h3>
-                                <p data-i18n="proj_bemor_desc" class="text-slate-400 text-sm mt-2 line-clamp-3">
-                                    BemorOvozi — sog‘liqni saqlash sohasida bemorlar uchun qulay muloqot va tibbiy
-                                    xizmatlardan foydalanish imkoniyatlarini yaxshilashga qaratilgan loyiha.
-                                </p>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5 pt-2">
-                                <span
-                                    class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">Healthcare</span>
-                                <span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">Web
-                                    App</span>
-                                <span
-                                    class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">Social
-                                    Impact</span>
-                            </div>
+                            <span
+                                class="px-2.5 py-1 rounded-full text-[11px] font-medium cozy-pill tone-sage">HealthTech</span>
                         </div>
 
-                        <div
-                            class="px-6 py-4 border-t border-slate-800/80 bg-slate-900/40 flex items-center justify-end text-xs font-semibold">
-                            <a href="https://www.bemorovozi.uz/" target="_blank" rel="noopener"
-                                class="text-brand-400 hover:text-brand-300 flex items-center gap-1">
-                                <span data-i18n="proj_demo">Demo &amp; Tafsilot</span> <i
-                                    class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </a>
+                        <div>
+                            <h3
+                                class="font-serif text-xl font-semibold text-ink group-hover:text-accent transition-colors">
+                                BemorOvozi</h3>
+                            <p data-i18n="proj_bemor_desc" class="text-body-ink text-sm mt-2 leading-relaxed">
+                                BemorOvozi — sog‘liqni saqlash sohasida bemorlar uchun qulay muloqot va tibbiy
+                                xizmatlardan foydalanish imkoniyatlarini yaxshilashga qaratilgan loyiha.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5">
+                            <span
+                                class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">Healthcare</span>
+                            <span class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">Web
+                                App</span>
+                            <span class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">Social
+                                Impact</span>
                         </div>
                     </div>
 
-                    <!-- Project 2: Restaurant Telegram Bot -->
-                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
-                        <div class="p-6 space-y-4">
+                    <div class="pt-4 border-t cozy-divider flex items-center justify-end text-xs font-semibold">
+                        <a href="https://www.bemorovozi.uz/" target="_blank" rel="noopener"
+                            class="text-accent hover:opacity-80 flex items-center gap-1.5 transition-opacity">
+                            <span data-i18n="proj_demo">Demo &amp; Tafsilot</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: Restaurant Telegram Bot -->
+                <div class="cozy-card rounded-2xl p-6 flex flex-col justify-between gap-6 group">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
                             <div
-                                class="h-40 rounded-xl bg-gradient-to-br from-purple-900/60 to-slate-900 border border-slate-700/60 flex items-center justify-center text-purple-400 text-4xl relative overflow-hidden group-hover:scale-[1.02] transition-transform">
+                                class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center tone-plum text-base">
                                 <i class="fa-solid fa-robot"></i>
-                                <span
-                                    class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">Bot</span>
                             </div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">
-                                    Restaurant Telegram Bot</h3>
-                                <p data-i18n="proj1_desc" class="text-slate-400 text-sm mt-2 line-clamp-3">
-                                    Restoran uchun Telegram bot (@chef_food_xiva_bot). Menyu ko'rish, buyurtma berish
-                                    va boshqarish imkoniyatlarini taqdim etadi.
-                                </p>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5 pt-2">
-                                <span
-                                    class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">JavaScript</span>
-                                <span
-                                    class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">Node.js</span>
-                                <span
-                                    class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">Telegram
-                                    API</span>
-                            </div>
+                            <span
+                                class="px-2.5 py-1 rounded-full text-[11px] font-medium cozy-pill tone-plum">Bot</span>
                         </div>
 
-                        <div
-                            class="px-6 py-4 border-t border-slate-800/80 bg-slate-900/40 flex items-center justify-between text-xs font-semibold">
-                            <a href="https://github.com/Islombek175/Chef_Food_Khiva_Bot" target="_blank" rel="noopener"
-                                class="text-slate-400 hover:text-white flex items-center gap-1.5 transition-colors">
-                                <i class="fa-brands fa-github text-sm"></i> GitHub
-                            </a>
-                            <a href="https://t.me/chef_food_xiva_bot" target="_blank" rel="noopener"
-                                class="text-brand-400 hover:text-brand-300 flex items-center gap-1">
-                                <span data-i18n="proj_demo">Demo &amp; Tafsilot</span> <i
-                                    class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </a>
+                        <div>
+                            <h3
+                                class="font-serif text-xl font-semibold text-ink group-hover:text-accent transition-colors">
+                                Restaurant Telegram Bot</h3>
+                            <p data-i18n="proj1_desc" class="text-body-ink text-sm mt-2 leading-relaxed">
+                                Restoran uchun Telegram bot (@chef_food_xiva_bot). Menyu ko'rish, buyurtma berish
+                                va boshqarish imkoniyatlarini taqdim etadi.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5">
+                            <span
+                                class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">JavaScript</span>
+                            <span
+                                class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">Node.js</span>
+                            <span
+                                class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">Telegram
+                                API</span>
                         </div>
                     </div>
 
-                    <!-- Project 3: Bitiruvchi Lentalar Premium -->
-                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
-                        <div class="p-6 space-y-4">
+                    <div class="pt-4 border-t cozy-divider flex items-center justify-between text-xs font-semibold">
+                        <a href="https://github.com/Islombek175/Chef_Food_Khiva_Bot" target="_blank" rel="noopener"
+                            class="text-muted-ink hover:text-ink flex items-center gap-1.5 transition-colors">
+                            <i class="fa-brands fa-github text-sm"></i> GitHub
+                        </a>
+                        <a href="https://t.me/chef_food_xiva_bot" target="_blank" rel="noopener"
+                            class="text-accent hover:opacity-80 flex items-center gap-1.5 transition-opacity">
+                            <span data-i18n="proj_demo">Demo &amp; Tafsilot</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3: Bitiruvchi Lentalar Premium -->
+                <div class="cozy-card rounded-2xl p-6 flex flex-col justify-between gap-6 group">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
                             <div
-                                class="h-40 rounded-xl bg-gradient-to-br from-teal-900/60 to-slate-900 border border-slate-700/60 flex items-center justify-center text-teal-400 text-4xl relative overflow-hidden group-hover:scale-[1.02] transition-transform">
+                                class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center text-accent text-base">
                                 <i class="fa-solid fa-graduation-cap"></i>
-                                <span
-                                    class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[10px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30">Web
-                                    App</span>
                             </div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">
-                                    Bitiruvchi Lentalar Premium</h3>
-                                <p data-i18n="proj2_desc" class="text-slate-400 text-sm mt-2 line-clamp-3">
-                                    Bitiruvchilar uchun premium sifatli lentalar buyurtma qilish platformasi.
-                                    Zamonaviy dizayn va qulay foydalanuvchi interfeysi.
-                                </p>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5 pt-2">
-                                <span
-                                    class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">HTML/CSS</span>
-                                <span
-                                    class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">JavaScript</span>
-                                <span
-                                    class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">Tailwind</span>
-                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium cozy-pill text-accent">Web
+                                App</span>
                         </div>
 
-                        <div
-                            class="px-6 py-4 border-t border-slate-800/80 bg-slate-900/40 flex items-center justify-between text-xs font-semibold">
-                            <a href="https://github.com/Islombek175/Bitiruvchi-Lenta-Premium" target="_blank"
-                                rel="noopener"
-                                class="text-slate-400 hover:text-white flex items-center gap-1.5 transition-colors">
-                                <i class="fa-brands fa-github text-sm"></i> GitHub
-                            </a>
-                            <a href="https://bitiruvchi-lenta-premium.vercel.app/" target="_blank" rel="noopener"
-                                class="text-brand-400 hover:text-brand-300 flex items-center gap-1">
-                                <span data-i18n="proj_demo">Demo &amp; Tafsilot</span> <i
-                                    class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </a>
+                        <div>
+                            <h3
+                                class="font-serif text-xl font-semibold text-ink group-hover:text-accent transition-colors">
+                                Bitiruvchi Lentalar Premium</h3>
+                            <p data-i18n="proj2_desc" class="text-body-ink text-sm mt-2 leading-relaxed">
+                                Bitiruvchilar uchun premium sifatli lentalar buyurtma qilish platformasi.
+                                Zamonaviy dizayn va qulay foydalanuvchi interfeysi.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5">
+                            <span
+                                class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">HTML/CSS</span>
+                            <span
+                                class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">JavaScript</span>
+                            <span
+                                class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">Tailwind</span>
                         </div>
                     </div>
 
-                    <!-- Project 4: Restaurant Web Application -->
-                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
-                        <div class="p-6 space-y-4">
+                    <div class="pt-4 border-t cozy-divider flex items-center justify-between text-xs font-semibold">
+                        <a href="https://github.com/Islombek175/Bitiruvchi-Lenta-Premium" target="_blank" rel="noopener"
+                            class="text-muted-ink hover:text-ink flex items-center gap-1.5 transition-colors">
+                            <i class="fa-brands fa-github text-sm"></i> GitHub
+                        </a>
+                        <a href="https://bitiruvchi-lenta-premium.vercel.app/" target="_blank" rel="noopener"
+                            class="text-accent hover:opacity-80 flex items-center gap-1.5 transition-opacity">
+                            <span data-i18n="proj_demo">Demo &amp; Tafsilot</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4: Restaurant Web Application -->
+                <div class="cozy-card rounded-2xl p-6 flex flex-col justify-between gap-6 group">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
                             <div
-                                class="h-40 rounded-xl bg-gradient-to-br from-blue-900/60 to-slate-900 border border-slate-700/60 flex items-center justify-center text-blue-400 text-4xl relative overflow-hidden group-hover:scale-[1.02] transition-transform">
+                                class="w-10 h-10 rounded-xl cozy-icon-box flex items-center justify-center tone-sky text-base">
                                 <i class="fa-solid fa-utensils"></i>
-                                <span
-                                    class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">Web
-                                    App</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium cozy-pill tone-sky">Web
+                                App</span>
+                        </div>
+
+                        <div>
+                            <h3
+                                class="font-serif text-xl font-semibold text-ink group-hover:text-accent transition-colors">
+                                Restaurant Web Application</h3>
+                            <p data-i18n="proj3_desc" class="text-body-ink text-sm mt-2 leading-relaxed">
+                                Restoran uchun zamonaviy online taom buyurtma qilish va stol band qilish imkonini
+                                beruvchi interaktiv web sayt.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5">
+                            <span
+                                class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">HTML/CSS</span>
+                            <span
+                                class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded-lg cozy-pill text-[11px] font-medium text-body-ink">UX
+                                Design</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t cozy-divider flex items-center justify-between text-xs font-semibold">
+                        <a href="https://github.com/Islombek175/Chef-Food-Khiva-Website" target="_blank" rel="noopener"
+                            class="text-muted-ink hover:text-ink flex items-center gap-1.5 transition-colors">
+                            <i class="fa-brands fa-github text-sm"></i> GitHub
+                        </a>
+                        <a href="https://chef-food-khiva.vercel.app/" target="_blank" rel="noopener"
+                            class="text-accent hover:opacity-80 flex items-center gap-1.5 transition-opacity">
+                            <span data-i18n="proj_demo">Demo &amp; Tafsilot</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Education & Achievements Section -->
+        <section id="education" class="scroll-mt-24 space-y-6">
+            <div class="space-y-1">
+                <span data-i18n="edu_badge"
+                    class="text-[11px] font-semibold text-accent tracking-[0.14em] uppercase">AKADEMIK &amp;
+                    YUTUQLAR</span>
+                <h2 data-i18n="edu_title" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Ta'lim va
+                    Yutuqlar</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <!-- Academic Profile & Languages -->
+                <div class="cozy-card p-6 rounded-2xl space-y-5">
+                    <h3 class="text-base font-semibold text-ink flex items-center gap-2.5 border-b cozy-divider pb-3.5">
+                        <i class="fa-solid fa-book-open text-accent text-sm"></i>
+                        <span data-i18n="edu_institutions_title">Akademik Ma'lumot &amp; Tillar</span>
+                    </h3>
+
+                    <div class="space-y-4">
+                        <!-- SAT Score Card -->
+                        <div class="p-4 rounded-xl cozy-subcard flex items-start gap-3.5">
+                            <div
+                                class="w-9 h-9 rounded-lg soft-box-accent flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid fa-certificate"></i>
                             </div>
                             <div>
-                                <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">
-                                    Restaurant Web Application</h3>
-                                <p data-i18n="proj3_desc" class="text-slate-400 text-sm mt-2 line-clamp-3">
-                                    Restoran uchun zamonaviy online taom buyurtma qilish va stol band qilish imkonini
-                                    beruvchi interaktiv web sayt.
-                                </p>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5 pt-2">
-                                <span
-                                    class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">HTML/CSS</span>
-                                <span
-                                    class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">JavaScript</span>
-                                <span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-medium text-slate-300">UX
-                                    Design</span>
+                                <h4 data-i18n="edu_sat_title" class="text-ink font-semibold text-sm">SAT Natijasi:
+                                    1340 Score</h4>
+                                <p data-i18n="edu_sat_desc" class="text-xs text-muted-ink mt-1">Matematika va mantiqiy
+                                    fikrlash bo'yicha yuqori ball</p>
                             </div>
                         </div>
 
-                        <div
-                            class="px-6 py-4 border-t border-slate-800/80 bg-slate-900/40 flex items-center justify-between text-xs font-semibold">
-                            <a href="https://github.com/Islombek175/Chef-Food-Khiva-Website" target="_blank"
-                                rel="noopener"
-                                class="text-slate-400 hover:text-white flex items-center gap-1.5 transition-colors">
-                                <i class="fa-brands fa-github text-sm"></i> GitHub
-                            </a>
-                            <a href="https://chef-food-khiva.vercel.app/" target="_blank" rel="noopener"
-                                class="text-brand-400 hover:text-brand-300 flex items-center gap-1">
-                                <span data-i18n="proj_demo">Demo &amp; Tafsilot</span> <i
-                                    class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </a>
+                        <!-- Language Proficiency Component -->
+                        <div class="p-4 rounded-xl cozy-subcard space-y-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-7 h-7 rounded-lg soft-box-sage flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-language"></i>
+                                </div>
+                                <h4 data-i18n="language_proficiency_title" class="text-sm font-semibold text-ink">
+                                    Language Proficiency</h4>
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-0.5">
+                                <div
+                                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full cozy-pill text-xs font-medium text-ink">
+                                    <span class="w-1.5 h-1.5 rounded-full"
+                                        style="background-color: var(--tone-sage);"></span>
+                                    <span><span data-i18n="language_uzbek_name">Uzbek</span> <span
+                                            class="text-muted-ink font-normal">· <span
+                                                data-i18n="language_uzbek_level">Native</span></span></span>
+                                </div>
+                                <div
+                                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full cozy-pill text-xs font-medium text-ink">
+                                    <span class="w-1.5 h-1.5 rounded-full"
+                                        style="background-color: var(--tone-sky);"></span>
+                                    <span><span data-i18n="language_russian_name">Russian</span> <span
+                                            class="text-muted-ink font-normal">· <span
+                                                data-i18n="language_russian_level">Advanced</span></span></span>
+                                </div>
+                                <div
+                                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full cozy-pill text-xs font-medium text-ink">
+                                    <span class="w-1.5 h-1.5 rounded-full"
+                                        style="background-color: var(--accent);"></span>
+                                    <span><span data-i18n="language_english_name">English</span> <span
+                                            class="text-muted-ink font-normal">· <span
+                                                data-i18n="language_english_level">Upper
+                                                Intermediate</span></span></span>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section id="education" class="scroll-mt-24">
-            <div class="space-y-6">
-                <div class="flex items-center gap-3">
-                    <div
-                        class="w-10 h-10 rounded-xl bg-accent-purple/20 border border-accent-purple/40 flex items-center justify-center text-accent-purple text-lg">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-                    <div>
-                        <span data-i18n="edu_badge"
-                            class="text-xs font-bold text-accent-purple tracking-wider uppercase">BO'LIM 5</span>
-                        <h2 data-i18n="edu_title" class="text-2xl sm:text-3xl font-extrabold text-white">Ta'lim va
-                            Yutuqlar</h2>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Ta'lim Dargohlari + SAT & Language Proficiencies (as requested) -->
-                    <div class="glass-card p-6 rounded-2xl space-y-6">
-                        <h3 class="text-lg font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-3">
-                            <i class="fa-solid fa-school text-brand-400"></i>
-                            <span data-i18n="edu_institutions_title">Ta'lim Dargohlari &amp; Akademik Ma'lumot</span>
-                        </h3>
+                <!-- Achievements -->
+                <div class="cozy-card p-6 rounded-2xl space-y-5">
+                    <h3 class="text-base font-semibold text-ink flex items-center gap-2.5 border-b cozy-divider pb-3.5">
+                        <i class="fa-solid fa-award text-accent text-sm"></i>
+                        <span data-i18n="edu_achievements_title">Yutuqlar &amp; Sertifikatlar</span>
+                    </h3>
 
-                        <div class="space-y-4">
-                            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80">
-                                <span data-i18n="edu_school_badge" class="text-xs font-semibold text-brand-400">O'RTA
-                                    TA'LIM</span>
-                                <h4 data-i18n="edu_school_name" class="text-white font-bold text-base mt-1">Xiva shahar
-                                    3-son o'rta ta'lim maktabi</h4>
-                                <p data-i18n="edu_school_desc" class="text-xs text-slate-400 mt-1">A'lo baholar va
-                                    matematika-ingliz tili yo'nalishi</p>
-                            </div>
-
-                            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80">
-                                <span data-i18n="edu_community_badge" class="text-xs font-semibold text-brand-400">IT
-                                    COMMUNITY & TRAINING</span>
-                                <h4 data-i18n="edu_community_name" class="text-white font-bold text-base mt-1">"Muhammad
-                                    Al Khorazmiy vorislari" IT Park</h4>
-                                <p data-i18n="edu_community_desc" class="text-xs text-slate-400 mt-1">Specialized IT
-                                    learning community focused on advanced software engineering and modern technology
-                                    skills in Uzbekistan</p>
-                            </div>
-
-                            <!-- SAT Score Card moved here -->
+                    <div class="space-y-3.5">
+                        <!-- 1st: 3rd Place — National AI Hackathon: Khorezm -->
+                        <a href="https://drive.google.com/file/d/1Te6JtJBmvZuhxF-FfLkr-xxE01KdPF3R/view?usp=sharing"
+                            target="_blank" rel="noopener"
+                            class="p-4 rounded-xl cozy-subcard flex items-start gap-3.5 block group">
                             <div
-                                class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 flex items-start gap-3">
-                                <div class="p-2.5 rounded-lg bg-amber-500/10 text-amber-400 text-lg">
-                                    <i class="fa-solid fa-certificate"></i>
-                                </div>
-                                <div>
-                                    <h4 data-i18n="edu_sat_title" class="text-white font-bold text-sm">SAT Natijasi:
-                                        1340 Score</h4>
-                                    <p data-i18n="edu_sat_desc" class="text-xs text-slate-400 mt-0.5">Matematika va
-                                        mantiqiy fikrlash bo'yicha yuqori ball</p>
-                                </div>
+                                class="w-9 h-9 rounded-lg soft-box-accent flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid fa-trophy"></i>
                             </div>
-
-                            <!-- Language Proficiency Component moved here -->
-                            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 space-y-3">
-                                <div class="flex items-center gap-2">
-                                    <div
-                                        class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xs border border-emerald-500/20">
-                                        <i class="fa-solid fa-language"></i>
-                                    </div>
-                                    <h4 data-i18n="language_proficiency_title"
-                                        class="text-sm font-bold text-white tracking-tight">Language Proficiency</h4>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 data-i18n="ach_1_title"
+                                        class="text-ink font-semibold text-sm group-hover:text-accent transition-colors">
+                                        3rd Place — National AI Hackathon: Khorezm</h4>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-faint-ink"></i>
                                 </div>
-                                <div class="flex flex-wrap gap-2 pt-1">
-                                    <div
-                                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">
-                                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                        <span><span data-i18n="language_uzbek_name">Uzbek</span> <span
-                                                class="text-slate-400 font-normal">· <span
-                                                    data-i18n="language_uzbek_level">Native</span></span></span>
-                                    </div>
-                                    <div
-                                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">
-                                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                                        <span><span data-i18n="language_russian_name">Russian</span> <span
-                                                class="text-slate-400 font-normal">· <span
-                                                    data-i18n="language_russian_level">Advanced</span></span></span>
-                                    </div>
-                                    <div
-                                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">
-                                        <span class="w-2 h-2 rounded-full bg-accent-purple"></span>
-                                        <span><span data-i18n="language_english_name">English</span> <span
-                                                class="text-slate-400 font-normal">· <span
-                                                    data-i18n="language_english_level">Upper
-                                                    Intermediate</span></span></span>
-                                    </div>
-                                </div>
+                                <p data-i18n="ach_1_desc" class="text-xs text-muted-ink mt-1">Jamoaviy sun'iy
+                                    intellekt tanlovida sovrinli 3-o'rin va maxsus sertifikat.</p>
                             </div>
+                        </a>
 
+                        <!-- 2nd: Merged City Olympiads (Math & Physics) -->
+                        <div class="p-4 rounded-xl cozy-subcard flex items-start gap-3.5">
+                            <div
+                                class="w-9 h-9 rounded-lg soft-box-plum flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid fa-medal"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="ach_2_title" class="text-ink font-semibold text-sm">3rd Place — City
+                                    Olympiads (Math &amp; Physics)</h4>
+                                <p data-i18n="ach_2_desc" class="text-xs text-muted-ink mt-1">Shahar matematika va
+                                    fizika
+                                    olimpiadalarida 3-o'rin sovrindori.</p>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Yutuqlar (Achievements in Exact Specified Order) -->
-                    <div class="glass-card p-6 rounded-2xl space-y-6">
-                        <h3 class="text-lg font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-3">
-                            <i class="fa-solid fa-award text-amber-400"></i>
-                            <span data-i18n="edu_achievements_title">Yutuqlar &amp; Sertifikatlar</span>
-                        </h3>
-
-                        <div class="space-y-4">
-                            <!-- 1st: 3rd Place — National AI Hackathon: Khorezm (with link) -->
-                            <a href="https://drive.google.com/file/d/1Te6JtJBmvZuhxF-FfLkr-xxE01KdPF3R/view?usp=sharing"
-                                target="_blank" rel="noopener"
-                                class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 flex items-start gap-3.5 hover:border-brand-500/50 transition-all block group">
-                                <div
-                                    class="p-2.5 rounded-lg bg-amber-500/10 text-amber-400 text-lg group-hover:scale-110 transition-transform">
-                                    <i class="fa-solid fa-trophy"></i>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between">
-                                        <h4 data-i18n="ach_1_title"
-                                            class="text-white font-bold text-sm group-hover:text-brand-400 transition-colors">
-                                            3rd Place — National AI Hackathon: Khorezm</h4>
-                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500"></i>
-                                    </div>
-                                    <p data-i18n="ach_1_desc" class="text-xs text-slate-400 mt-1">Jamoaviy sun'iy
-                                        intellekt tanlovida sovrinli 3-o'rin va maxsus sertifikat.</p>
-                                </div>
-                            </a>
-
-                            <!-- 2nd: 3rd Place — city olympic math -->
+                        <!-- 3rd: Active Participation on Hackathons and Ideatons -->
+                        <a href="https://www.myshelf.uz/u/mtkrmv07" target="_blank" rel="noopener"
+                            class="p-4 rounded-xl cozy-subcard flex items-start gap-3.5 block group">
                             <div
-                                class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 flex items-start gap-3.5">
-                                <div class="p-2.5 rounded-lg bg-accent-purple/10 text-accent-purple text-lg">
-                                    <i class="fa-solid fa-medal"></i>
-                                </div>
-                                <div>
-                                    <h4 data-i18n="ach_2_title" class="text-white font-bold text-sm">3rd Place — City
-                                        Olympic Math</h4>
-                                    <p data-i18n="ach_2_desc" class="text-xs text-slate-400 mt-1">Shahar matematika
-                                        olimpiadasida 3-o'rin sohibi.</p>
-                                </div>
+                                class="w-9 h-9 rounded-lg soft-box-sage flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid fa-laptop-code"></i>
                             </div>
-
-                            <!-- 3rd: 3rd Place — city olympic physics -->
-                            <div
-                                class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 flex items-start gap-3.5">
-                                <div class="p-2.5 rounded-lg bg-sky-500/10 text-sky-400 text-lg">
-                                    <i class="fa-solid fa-award"></i>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 data-i18n="ach_3_title"
+                                        class="text-ink font-semibold text-sm group-hover:text-accent transition-colors">
+                                        Active Participation on Hackathons and Ideatons</h4>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-faint-ink"></i>
                                 </div>
-                                <div>
-                                    <h4 data-i18n="ach_3_title" class="text-white font-bold text-sm">3rd Place — City
-                                        Olympic Physics</h4>
-                                    <p data-i18n="ach_3_desc" class="text-xs text-slate-400 mt-1">Shahar fizika
-                                        olimpiadasi g'olibi va sovrindori.</p>
-                                </div>
+                                <p data-i18n="ach_3_desc" class="text-xs text-muted-ink mt-1">Turli xil xakatonlar
+                                    va ideatonlarda faol ishtirok etib, innovatsion g'oyalar taqdim etganman.</p>
                             </div>
-
-                            <!-- 4th: active participation on hackathons and ideatons (with link) -->
-                            <a href="https://github.com/Islombek175" target="_blank" rel="noopener"
-                                class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 flex items-start gap-3.5 hover:border-brand-500/50 transition-all block group">
-                                <div
-                                    class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400 text-lg group-hover:scale-110 transition-transform">
-                                    <i class="fa-solid fa-laptop-code"></i>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between">
-                                        <h4 data-i18n="ach_4_title"
-                                            class="text-white font-bold text-sm group-hover:text-brand-400 transition-colors">
-                                            Active Participation on Hackathons and Ideatons</h4>
-                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500"></i>
-                                    </div>
-                                    <p data-i18n="ach_4_desc" class="text-xs text-slate-400 mt-1">Turli xil xakatonlar
-                                        va ideatonlarda faol ishtirok etib, innovatsion g'oyalar taqdim etganman.</p>
-                                </div>
-                            </a>
-                        </div>
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Contact Section -->
         <section id="contact" class="scroll-mt-24">
-            <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-                <div class="max-w-4xl mx-auto text-center space-y-6">
-                    <div
-                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-brand-500/30 text-brand-400 text-xs font-semibold">
-                        <i class="fa-solid fa-envelope"></i> <span data-i18n="contact_badge">BO'LIM 6 • ALOQA</span>
-                    </div>
+            <div class="cozy-card rounded-3xl p-6 sm:p-10">
+                <div class="max-w-3xl mx-auto text-center space-y-5">
+                    <span data-i18n="contact_badge"
+                        class="inline-block text-[11px] font-semibold text-accent tracking-[0.14em] uppercase">ALOQA</span>
 
-                    <h2 data-i18n="contact_title" class="text-3xl sm:text-4xl font-extrabold text-white">Men bilan
-                        bog'laning</h2>
-                    <p data-i18n="contact_desc" class="text-slate-300 text-sm sm:text-base">
+                    <h2 data-i18n="contact_title" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+                        Men bilan bog'laning</h2>
+                    <p data-i18n="contact_desc" class="text-body-ink text-sm sm:text-base max-w-xl mx-auto">
                         Savollaringiz bormi yoki birgalikda yangi loyiha yaratmoqchimisiz? Quyidagi ijtimoiy tarmoqlar
                         orqali menga yozishingiz mumkin.
                     </p>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-3">
                         <a href="mailto:matkaimovislambek@gmail.com"
-                            class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-brand-500/50 hover:scale-105 transition-all text-center group">
+                            class="cozy-subcard p-4 rounded-2xl text-center group">
                             <div
-                                class="w-12 h-12 mx-auto rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-xl mb-2 group-hover:bg-red-500 group-hover:text-white transition-colors">
+                                class="w-10 h-10 mx-auto rounded-xl cozy-pill tone-terra flex items-center justify-center text-base mb-2.5">
                                 <i class="fa-solid fa-at"></i>
                             </div>
-                            <span class="block text-white font-bold text-sm">Email</span>
-                            <span class="text-[11px] text-slate-400">matkaimovislambek@gmail.com</span>
+                            <span class="block text-ink font-semibold text-sm">Email</span>
+                            <span class="text-[11px] text-muted-ink break-all">matkaimovislambek@gmail.com</span>
                         </a>
 
                         <a href="https://t.me/mtkrmv07" target="_blank" rel="noopener"
-                            class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-sky-500/50 hover:scale-105 transition-all text-center group">
+                            class="cozy-subcard p-4 rounded-2xl text-center group">
                             <div
-                                class="w-12 h-12 mx-auto rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-xl mb-2 group-hover:bg-sky-500 group-hover:text-white transition-colors">
+                                class="w-10 h-10 mx-auto rounded-xl cozy-pill tone-sky flex items-center justify-center text-base mb-2.5">
                                 <i class="fa-brands fa-telegram"></i>
                             </div>
-                            <span class="block text-white font-bold text-sm">Telegram</span>
-                            <span class="text-[11px] text-slate-400">@mtkrmv07</span>
+                            <span class="block text-ink font-semibold text-sm">Telegram</span>
+                            <span class="text-[11px] text-muted-ink">@mtkrmv07</span>
                         </a>
 
                         <a href="https://github.com/Islombek175" target="_blank" rel="noopener"
-                            class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-purple-500/50 hover:scale-105 transition-all text-center group">
+                            class="cozy-subcard p-4 rounded-2xl text-center group">
                             <div
-                                class="w-12 h-12 mx-auto rounded-xl bg-slate-800 text-white flex items-center justify-center text-xl mb-2 group-hover:bg-purple-600 transition-colors">
+                                class="w-10 h-10 mx-auto rounded-xl cozy-pill tone-ink flex items-center justify-center text-base mb-2.5">
                                 <i class="fa-brands fa-github"></i>
                             </div>
-                            <span class="block text-white font-bold text-sm">GitHub</span>
-                            <span class="text-[11px] text-slate-400">github.com/islombek175</span>
+                            <span class="block text-ink font-semibold text-sm">GitHub</span>
+                            <span class="text-[11px] text-muted-ink">github.com/islombek175</span>
                         </a>
 
                         <a href="https://www.linkedin.com/in/islombek-matkarimov-7a0500357/?isSelfProfile=true"
-                            target="_blank" rel="noopener"
-                            class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-blue-500/50 hover:scale-105 transition-all text-center group">
+                            target="_blank" rel="noopener" class="cozy-subcard p-4 rounded-2xl text-center group">
                             <div
-                                class="w-12 h-12 mx-auto rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-2 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                class="w-10 h-10 mx-auto rounded-xl cozy-pill text-accent flex items-center justify-center text-base mb-2.5">
                                 <i class="fa-brands fa-linkedin-in"></i>
                             </div>
-                            <span class="block text-white font-bold text-sm">LinkedIn</span>
-                            <span class="text-[11px] text-slate-400">linkedin.com/in/islombek-matkarimov</span>
+                            <span class="block text-ink font-semibold text-sm">LinkedIn</span>
+                            <span class="text-[11px] text-muted-ink">linkedin.com/in/islombek-matkarimov</span>
                         </a>
                     </div>
                 </div>
@@ -803,12 +742,14 @@
 
     </main>
 
-    <footer class="border-t border-slate-800/80 bg-[#050811] py-8 text-center text-xs text-slate-500 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <footer class="border-t cozy-divider py-8 text-xs text-faint-ink relative z-10">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p data-i18n="footer_copyright">&copy; 2026 Islambek Portfolio. Barcha huquqlar himoyalangan.</p>
-            <div class="flex gap-4">
-                <a href="#hero" class="hover:text-slate-300"><span data-i18n="footer_back_top">Yuqoriga qaytish</span>
-                    <i class="fa-solid fa-arrow-up text-[10px]"></i></a>
+            <div>
+                <a href="#hero" class="hover:text-ink transition-colors inline-flex items-center gap-1.5">
+                    <span data-i18n="footer_back_top">Yuqoriga qaytish</span>
+                    <i class="fa-solid fa-arrow-up text-[10px]"></i>
+                </a>
             </div>
         </div>
     </footer>

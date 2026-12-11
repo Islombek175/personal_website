@@ -3,32 +3,7 @@ tailwind.config = {
 		extend: {
 			fontFamily: {
 				sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-			},
-			colors: {
-				brand: {
-					50: '#f0fdfa',
-					100: '#ccfbf1',
-					400: '#2dd4bf',
-					500: '#14b8a6',
-					600: '#0d9488',
-					900: '#134e4a',
-				},
-				accent: {
-					purple: '#a855f7',
-					cyan: '#06b6d4',
-					emerald: '#10b981',
-					amber: '#f59e0b',
-				},
-			},
-			animation: {
-				'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-				float: 'float 6s ease-in-out infinite',
-			},
-			keyframes: {
-				float: {
-					'0%, 100%': { transform: 'translateY(0px)' },
-					'50%': { transform: 'translateY(-12px)' },
-				},
+				serif: ['"Playfair Display"', 'Georgia', 'serif'],
 			},
 		},
 	},
@@ -46,7 +21,9 @@ if (menuBtn && mobileMenu) {
 
 mobileLinks.forEach(link => {
 	link.addEventListener('click', () => {
-		mobileMenu.classList.add('hidden')
+		if (mobileMenu) {
+			mobileMenu.classList.add('hidden')
+		}
 	})
 })
 
@@ -54,15 +31,11 @@ const navbar = document.getElementById('navbar')
 const sections = document.querySelectorAll('section[id]')
 const desktopNavLinks = document.querySelectorAll('.nav-link')
 
-window.addEventListener('scroll', () => {
+function updateNavigationOnScroll() {
 	const scrollPos = window.scrollY
 
 	if (navbar) {
-		if (scrollPos > 30) {
-			navbar.classList.add('scrolled')
-		} else {
-			navbar.classList.remove('scrolled')
-		}
+		navbar.classList.toggle('scrolled', scrollPos > 30)
 	}
 
 	let currentSectionId = ''
@@ -82,7 +55,54 @@ window.addEventListener('scroll', () => {
 			link.classList.remove('active-nav')
 		}
 	})
+}
+
+window.addEventListener('scroll', updateNavigationOnScroll)
+updateNavigationOnScroll()
+
+// Light / Dark theme switcher
+const themeButtons = document.querySelectorAll('.theme-toggle-btn')
+const themeIcons = document.querySelectorAll('.theme-icon')
+
+function setTheme(theme) {
+	const nextTheme = theme === 'light' ? 'light' : 'dark'
+	document.documentElement.setAttribute('data-theme', nextTheme)
+
+	themeIcons.forEach(icon => {
+		icon.classList.remove('fa-sun', 'fa-moon')
+		icon.classList.add(nextTheme === 'dark' ? 'fa-sun' : 'fa-moon')
+	})
+
+	themeButtons.forEach(btn => {
+		const label =
+			nextTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+		btn.setAttribute('aria-label', label)
+		btn.setAttribute('title', label)
+	})
+
+	try {
+		localStorage.setItem('site_theme', nextTheme)
+	} catch (e) {
+		/* ignore */
+	}
+}
+
+themeButtons.forEach(btn => {
+	btn.addEventListener('click', () => {
+		const currentTheme =
+			document.documentElement.getAttribute('data-theme') || 'dark'
+		setTheme(currentTheme === 'dark' ? 'light' : 'dark')
+	})
 })
+
+const savedTheme = (() => {
+	try {
+		return localStorage.getItem('site_theme') || 'dark'
+	} catch (e) {
+		return 'dark'
+	}
+})()
+setTheme(savedTheme)
 
 const translations = {
 	uz: {
@@ -102,7 +122,7 @@ const translations = {
 		hero_btn_projects: "Loyihalarni ko'rish",
 		hero_btn_contact: "Bog'lanish",
 		avatar_location: "Xiva, O'zbekiston",
-		about_badge: "BO'LIM 2",
+		about_badge: 'MEN HAQIMDA',
 		about_title: 'Men haqimda',
 		about_item1_label: '1. Kimman:',
 		about_item1_text:
@@ -113,7 +133,7 @@ const translations = {
 		about_item3_label: '3. Maqsadim:',
 		about_item3_text:
 			"Maqsadim — xalqaro universitetlardan birida kompyuter fanlari yo'nalishida tahsil olish, texnologiyalar haqidagi bilimlarimni chuqurlashtirish va foydali g'oyalar ustida ishlaydigan insonlar bilan hamkorlik qilish. Kelajakda odamlarning hayotini yaxshilashga xizmat qiladigan raqamli mahsulotlar yaratish va jamiyat uchun foydali texnologik yechimlarni ishlab chiqishga hissa qo'shishni istayman.",
-		skills_badge: "BO'LIM 3",
+		skills_badge: 'TEXNOLOGIYALAR',
 		skills_title: "Ko'nikmalar",
 		skill_html_desc: 'Semantik UI',
 		skill_css_desc: 'Responsive Style',
@@ -123,7 +143,7 @@ const translations = {
 		skill_figma_desc: 'UI/UX Prototype',
 		skill_git_desc: 'Version Control',
 		skill_db_desc: "Ma'lumotlar bazasi",
-		projects_badge: "BO'LIM 4",
+		projects_badge: 'TANLANGAN ISHLAR',
 		projects_title: 'Loyihalar',
 		proj_bemor_desc:
 			'BemorOvozi — sog‘liqni saqlash sohasida bemorlar uchun qulay muloqot va tibbiy xizmatlardan foydalanish imkoniyatlarini yaxshilashga qaratilgan loyiha.',
@@ -134,16 +154,9 @@ const translations = {
 		proj3_desc:
 			'Restoran uchun zamonaviy online taom buyurtma qilish va stol band qilish imkonini beruvchi interaktiv web sayt.',
 		proj_demo: 'Demo & Tafsilot',
-		edu_badge: "BO'LIM 5",
+		edu_badge: 'AKADEMIK & YUTUQLAR',
 		edu_title: "Ta'lim va Yutuqlar",
-		edu_institutions_title: "Ta'lim Dargohlari & Akademik Ma'lumot",
-		edu_school_badge: "O'RTA TA'LIM",
-		edu_school_name: "Xiva shahar 3-son o'rta ta'lim maktabi",
-		edu_school_desc: "A'lo baholar va matematika-ingliz tili yo'nalishi",
-		edu_community_badge: "IT HAMJAMIYATI VA TA'LIM",
-		edu_community_name: '"Muhammad Al Xorazmiy vorislari" IT Park',
-		edu_community_desc:
-			"O'zbekistonda dasturiy ta'minot muhandisligi va zamonaviy texnologiyalar bo'yicha ilg'or ko'nikmalarni o'rgatuvchi IT hamjamiyati.",
+		edu_institutions_title: "Akademik Ma'lumot & Tillar",
 		edu_achievements_title: 'Yutuqlar & Sertifikatlar',
 		edu_sat_title: 'SAT Natijasi: 1340 Score',
 		edu_sat_desc: "Matematika va mantiqiy fikrlash bo'yicha yuqori ball",
@@ -157,14 +170,13 @@ const translations = {
 		ach_1_title: '3-o‘rin — Milliy AI Hackathon: Xorazm',
 		ach_1_desc:
 			"Jamoaviy sun'iy intellekt tanlovida sovrinli 3-o'rin va maxsus sertifikat.",
-		ach_2_title: '3-o‘rin — Shahar matematika olimpiadasi',
-		ach_2_desc: "Shahar matematika olimpiadasida 3-o'rin sohibi.",
-		ach_3_title: '3-o‘rin — Shahar fizika olimpiadasi',
-		ach_3_desc: "Shahar fizika olimpiadasi g'olibi va sovrindori.",
-		ach_4_title: 'Xakatonlar va ideatonlarda faol ishtirok',
-		ach_4_desc:
+		ach_2_title: '3-o‘rin — Shahar Matematika va Fizika Olimpiadalari',
+		ach_2_desc:
+			"Shahar matematika va fizika olimpiadalarida 3-o'rin sovrindori.",
+		ach_3_title: 'Xakatonlar va ideatonlarda faol ishtirok',
+		ach_3_desc:
 			"Turli xil xakatonlar va ideatonlarda faol ishtirok etib, innovatsion g'oyalar taqdim etganman.",
-		contact_badge: "BO'LIM 6 • ALOQA",
+		contact_badge: 'ALOQA',
 		contact_title: "Men bilan bog'laning",
 		contact_desc:
 			'Savollaringiz bormi yoki birgalikda yangi loyiha yaratmoqchimisiz? Quyidagi ijtimoiy tarmoqlar orqali menga yozishingiz mumkin.',
@@ -189,7 +201,7 @@ const translations = {
 		hero_btn_projects: 'View Projects',
 		hero_btn_contact: 'Contact Me',
 		avatar_location: 'Khiva, Uzbekistan',
-		about_badge: 'SECTION 2',
+		about_badge: 'ABOUT',
 		about_title: 'About Me',
 		about_item1_label: '1. Who I am:',
 		about_item1_text:
@@ -200,7 +212,7 @@ const translations = {
 		about_item3_label: '3. My goal:',
 		about_item3_text:
 			"I aim to study computer science at an international university, deepen my understanding of technology, and collaborate with people who are passionate about building meaningful things. In the long term, I hope to create useful digital products and contribute to solutions that make people's lives better.",
-		skills_badge: 'SECTION 3',
+		skills_badge: 'TECH STACK',
 		skills_title: 'Skills',
 		skill_html_desc: 'Semantic UI',
 		skill_css_desc: 'Responsive Style',
@@ -210,7 +222,7 @@ const translations = {
 		skill_figma_desc: 'UI/UX Prototype',
 		skill_git_desc: 'Version Control',
 		skill_db_desc: 'Databases',
-		projects_badge: 'SECTION 4',
+		projects_badge: 'SELECTED WORK',
 		projects_title: 'Projects',
 		proj_bemor_desc:
 			'BemorOvozi — A project aimed at improving communication and access to medical services for patients in the healthcare sector.',
@@ -221,16 +233,9 @@ const translations = {
 		proj3_desc:
 			'Modern responsive web app for restaurants with online ordering and table booking.',
 		proj_demo: 'Demo & Details',
-		edu_badge: 'SECTION 5',
+		edu_badge: 'ACADEMICS & AWARDS',
 		edu_title: 'Education & Achievements',
-		edu_institutions_title: 'Education & Academic Info',
-		edu_school_badge: 'SECONDARY EDUCATION',
-		edu_school_name: 'Khiva School No. 3',
-		edu_school_desc: 'Honors student, specialized in mathematics and English',
-		edu_community_badge: 'IT COMMUNITY & TRAINING',
-		edu_community_name: '"Muhammad al-Khwarizmi" IT Park',
-		edu_community_desc:
-			'An IT learning community in Uzbekistan focused on advanced software engineering and modern technology skills.',
+		edu_institutions_title: 'Academic Profile & Languages',
 		edu_achievements_title: 'Achievements & Certificates',
 		edu_sat_title: 'SAT Score: 1340',
 		edu_sat_desc: 'High score in mathematics and analytical reasoning',
@@ -244,14 +249,13 @@ const translations = {
 		ach_1_title: '3rd Place — National AI Hackathon: Khorezm',
 		ach_1_desc:
 			'Won 3rd place and a special certificate in the regional AI hackathon.',
-		ach_2_title: '3rd Place — City Olympic Math',
-		ach_2_desc: '3rd place holder in the city mathematics olympiad.',
-		ach_3_title: '3rd Place — City Olympic Physics',
-		ach_3_desc: 'Award winner in the city physics olympiad.',
-		ach_4_title: 'Active Participation on Hackathons and Ideatons',
-		ach_4_desc:
+		ach_2_title: '3rd Place — City Olympiads (Math & Physics)',
+		ach_2_desc:
+			'3rd place award winner in both the city mathematics and physics olympiads.',
+		ach_3_title: 'Active Participation on Hackathons and Ideatons',
+		ach_3_desc:
 			'Actively participated in various hackathons and ideathons, presenting innovative solutions.',
-		contact_badge: 'SECTION 6 • CONTACT',
+		contact_badge: 'GET IN TOUCH',
 		contact_title: 'Get In Touch',
 		contact_desc:
 			'Have a question or looking to build a new project together? Reach out to me via any platform below.',
