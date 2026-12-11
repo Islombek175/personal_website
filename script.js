@@ -124,15 +124,15 @@ const translations = {
 		avatar_location: "Xiva, O'zbekiston",
 		about_badge: 'MEN HAQIMDA',
 		about_title: 'Men haqimda',
-		about_item1_label: '1. Kimman:',
+		about_item1_label: '1. Kimman',
 		about_item1_text:
-			"Men O'zbekistondagi 11-sinf o'quvchisiman va dasturlash hamda zamonaviy texnologiyalarga katta qiziqish bildiraman. Telegram botlaridan tortib veb-ilovalargacha bo'lgan turli raqamli mahsulotlarni yaratishni yoqtiraman. Men uchun dasturlash shunchaki kod yozish emas, balki muammolarga yechim topish, yangi g'oyalarni sinab ko'rish va amaliy tajriba orqali o'rganishdir.",
-		about_item2_label: '2. Nimaga qiziqaman:',
+			"Men O'zbekistondagi 11-sinf o'quvchisiman, dasturlash va zamonaviy texnologiyalarga katta qiziqish bildiraman. Telegram botlardan tortib veb-ilovalargacha bo'lgan amaliy loyihalar yaratishni hamda tajriba orqali o'rganishni yoqtiraman.",
+		about_item2_label: '2. Qiziqishlarim',
 		about_item2_text:
-			"Men, ayniqsa, veb-dasturlash, sun'iy intellekt, jarayonlarni avtomatlashtirish va foydalanish uchun qulay interfeyslar yaratishga qiziqaman. Bundan tashqari, yangi g'oyalarni o'rganish, tanlovlarda o'zimni sinab ko'rish va olgan tajribalarim haqida fikr yuritishni yoqtiraman. Jamoam bilan Milliy AI Hackathon'da 3-o'rinni egallashim texnologiyalar olamidagi rivojlanish yo'limda muhim tajribalardan biri bo'ldi.",
-		about_item3_label: '3. Maqsadim:',
+			"Veb-dasturlash, sun'iy intellekt va avtomatlashtirish sohalariga qiziqaman. Yangi g'oyalarni o'rganish, loyiha va tanlovlar orqali o'zimni sinab ko'rishni yaxshi ko'raman. Milliy AI Hackathon'da 3-o'rinni egallaganim bu yo'ldagi muhim bosqichlardan biri bo'ldi.",
+		about_item3_label: '3. Maqsadim',
 		about_item3_text:
-			"Maqsadim — xalqaro universitetlardan birida kompyuter fanlari yo'nalishida tahsil olish, texnologiyalar haqidagi bilimlarimni chuqurlashtirish va foydali g'oyalar ustida ishlaydigan insonlar bilan hamkorlik qilish. Kelajakda odamlarning hayotini yaxshilashga xizmat qiladigan raqamli mahsulotlar yaratish va jamiyat uchun foydali texnologik yechimlarni ishlab chiqishga hissa qo'shishni istayman.",
+			"Maqsadim — xalqaro universitetda Kompyuter fanlari yo'nalishida tahsil olish, texnik bilimlarimni mustahkamlash va hayotga ijobiy ta'sir ko'rsatadigan foydali raqamli yechimlar yaratishdir.",
 		skills_badge: 'TEXNOLOGIYALAR',
 		skills_title: "Ko'nikmalar",
 		skill_html_desc: 'Semantik UI',
@@ -203,15 +203,15 @@ const translations = {
 		avatar_location: 'Khiva, Uzbekistan',
 		about_badge: 'ABOUT',
 		about_title: 'About Me',
-		about_item1_label: '1. Who I am:',
+		about_item1_label: '1. Who I am',
 		about_item1_text:
-			"I'm an 11th-grade student from Uzbekistan with a growing passion for programming and technology. I enjoy turning ideas into practical digital products, from Telegram bots to web applications. For me, building projects is not just about writing code; it's about solving problems, experimenting with ideas, and learning through experience.",
-		about_item2_label: '2. My interests:',
+			"I'm an 11th-grade student from Uzbekistan passionate about programming and technology. I enjoy building practical projects, from Telegram bots to web applications, and learning through hands-on experience.",
+		about_item2_label: '2. My interests',
 		about_item2_text:
-			"I'm particularly interested in web development, artificial intelligence, automation, and creating intuitive user experiences. I also enjoy exploring new ideas, challenging myself through competitions, and reflecting on what I learn along the way. Earning third place with my team at the National AI Hackathon was an important step in my journey.",
-		about_item3_label: '3. My goal:',
+			"I'm interested in web development, AI, and automation. I enjoy exploring new ideas and challenging myself through projects and competitions. Winning 3rd place at the National AI Hackathon was an important milestone in my journey.",
+		about_item3_label: '3. My goal',
 		about_item3_text:
-			"I aim to study computer science at an international university, deepen my understanding of technology, and collaborate with people who are passionate about building meaningful things. In the long term, I hope to create useful digital products and contribute to solutions that make people's lives better.",
+			'I aim to study Computer Science at an international university, strengthen my technical skills, and create meaningful digital solutions that make a positive difference.',
 		skills_badge: 'TECH STACK',
 		skills_title: 'Skills',
 		skill_html_desc: 'Semantic UI',
@@ -307,3 +307,23 @@ const savedLang = (() => {
 	}
 })()
 setLanguage(savedLang)
+
+// Gentle scroll-reveal for sections
+const revealElements = document.querySelectorAll('.reveal')
+if ('IntersectionObserver' in window) {
+	const revealObserver = new IntersectionObserver(
+		(entries, observer) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('is-visible')
+					observer.unobserve(entry.target)
+				}
+			})
+		},
+		{ threshold: 0.02, rootMargin: '0px 0px -10px 0px' }
+	)
+
+	revealElements.forEach(el => revealObserver.observe(el))
+} else {
+	revealElements.forEach(el => el.classList.add('is-visible'))
+}

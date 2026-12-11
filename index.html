@@ -179,7 +179,7 @@
                         <a href="#projects"
                             class="btn-primary-cozy px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2">
                             <span data-i18n="hero_btn_projects">Loyihalarni ko'rish</span>
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                            <i class="fa-solid fa-arrow-right text-xs arrow-nudge"></i>
                         </a>
                         <a href="#contact"
                             class="px-5 py-2.5 rounded-xl cozy-card text-ink text-sm font-medium hover:text-accent transition-colors flex items-center gap-2">
@@ -192,7 +192,7 @@
                 <div class="lg:col-span-5 flex justify-center lg:justify-end">
                     <div class="cozy-card w-full max-w-[300px] rounded-3xl p-6 text-center space-y-4">
                         <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-2xl overflow-hidden border cozy-divider">
-                            <img src="images/my_photo.jpg" alt="Islambek Matkarimov" class="w-full h-full object-cover"
+                            <img src="images/my_photo.jpg" alt="Islambek Matkarimov" class="w-full h-full object-cover portrait-img"
                                 onerror="this.src='https://placehold.co/150x150/1d1a17/e6c89a?text=I'">
                         </div>
                         <div class="space-y-1">
@@ -212,7 +212,7 @@
         </section>
 
         <!-- About Section -->
-        <section id="about" class="scroll-mt-24">
+        <section id="about" class="scroll-mt-24 reveal">
             <div class="cozy-card rounded-3xl p-6 sm:p-10 space-y-6">
                 <div class="space-y-1 border-b cozy-divider pb-5">
                     <span data-i18n="about_badge"
@@ -222,37 +222,34 @@
                 </div>
 
                 <div class="space-y-4 text-body-ink text-sm sm:text-base leading-relaxed">
-                    <p class="p-4 sm:p-5 rounded-2xl cozy-subcard">
-                        <span data-i18n="about_item1_label" class="text-ink font-semibold">1. Kimman:</span>
-                        <span data-i18n="about_item1_text">Men O'zbekistondagi 11-sinf o'quvchisiman va dasturlash hamda
-                            zamonaviy texnologiyalarga katta qiziqish bildiraman. Telegram botlaridan tortib
-                            veb-ilovalargacha bo'lgan turli raqamli mahsulotlarni yaratishni yoqtiraman. Men uchun
-                            dasturlash shunchaki kod yozish emas, balki muammolarga yechim topish, yangi g'oyalarni
-                            sinab ko'rish va amaliy tajriba orqali o'rganishdir.</span>
-                    </p>
-                    <p class="p-4 sm:p-5 rounded-2xl cozy-subcard">
-                        <span data-i18n="about_item2_label" class="text-ink font-semibold">2. Nimaga qiziqaman:</span>
-                        <span data-i18n="about_item2_text">Men, ayniqsa, veb-dasturlash, sun'iy intellekt, jarayonlarni
-                            avtomatlashtirish va foydalanish uchun qulay interfeyslar yaratishga qiziqaman. Bundan
-                            tashqari, yangi g'oyalarni o'rganish, tanlovlarda o'zimni sinab ko'rish va olgan
-                            tajribalarim haqida fikr yuritishni yoqtiraman. Jamoam bilan Milliy AI Hackathon'da
-                            3-o'rinni egallashim texnologiyalar olamidagi rivojlanish yo'limda muhim tajribalardan biri
-                            bo'ldi.</span>
-                    </p>
-                    <p class="p-4 sm:p-5 rounded-2xl cozy-subcard">
-                        <span data-i18n="about_item3_label" class="text-ink font-semibold">3. Maqsadim:</span>
-                        <span data-i18n="about_item3_text">Maqsadim — xalqaro universitetlardan birida kompyuter fanlari
-                            yo'nalishida tahsil olish, texnologiyalar haqidagi bilimlarimni chuqurlashtirish va foydali
-                            g'oyalar ustida ishlaydigan insonlar bilan hamkorlik qilish. Kelajakda odamlarning hayotini
-                            yaxshilashga xizmat qiladigan raqamli mahsulotlar yaratish va jamiyat uchun foydali
-                            texnologik yechimlarni ishlab chiqishga hissa qo'shishni istayman.</span>
-                    </p>
+                    <div class="p-4 sm:p-5 rounded-2xl cozy-subcard">
+                        <span data-i18n="about_item1_label" class="block text-ink font-semibold mb-1">1. Kimman</span>
+                        <p data-i18n="about_item1_text">Men O'zbekistondagi 11-sinf o'quvchisiman, dasturlash va
+                            zamonaviy texnologiyalarga katta qiziqish bildiraman. Telegram botlardan tortib
+                            veb-ilovalargacha bo'lgan amaliy loyihalar yaratishni hamda tajriba orqali o'rganishni
+                            yoqtiraman.</p>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-2xl cozy-subcard">
+                        <span data-i18n="about_item2_label"
+                            class="block text-ink font-semibold mb-1">2. Qiziqishlarim</span>
+                        <p data-i18n="about_item2_text">Veb-dasturlash, sun'iy intellekt va avtomatlashtirish sohalariga
+                            qiziqaman. Yangi g'oyalarni o'rganish, loyiha va tanlovlar orqali o'zimni sinab ko'rishni
+                            yaxshi ko'raman. Milliy AI Hackathon'da 3-o'rinni egallaganim bu yo'ldagi muhim
+                            bosqichlardan biri bo'ldi.</p>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-2xl cozy-subcard">
+                        <span data-i18n="about_item3_label"
+                            class="block text-ink font-semibold mb-1">3. Maqsadim</span>
+                        <p data-i18n="about_item3_text">Maqsadim — xalqaro universitetda Kompyuter fanlari
+                            yo'nalishida tahsil olish, texnik bilimlarimni mustahkamlash va hayotga ijobiy ta'sir
+                            ko'rsatadigan foydali raqamli yechimlar yaratishdir.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Skills Section -->
-        <section id="skills" class="scroll-mt-24 space-y-6">
+        <section id="skills" class="scroll-mt-24 space-y-6 reveal">
             <div class="space-y-1">
                 <span data-i18n="skills_badge"
                     class="text-[11px] font-semibold text-accent tracking-[0.14em] uppercase">TEXNOLOGIYALAR</span>
@@ -352,7 +349,7 @@
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="scroll-mt-24 space-y-6">
+        <section id="projects" class="scroll-mt-24 space-y-6 reveal">
             <div class="space-y-1">
                 <span data-i18n="projects_badge"
                     class="text-[11px] font-semibold text-accent tracking-[0.14em] uppercase">TANLANGAN ISHLAR</span>
@@ -398,7 +395,7 @@
                         <a href="https://www.bemorovozi.uz/" target="_blank" rel="noopener"
                             class="text-accent hover:opacity-80 flex items-center gap-1.5 transition-opacity">
                             <span data-i18n="proj_demo">Demo &amp; Tafsilot</span>
-                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            <i class="fa-solid fa-arrow-right text-[10px] arrow-nudge"></i>
                         </a>
                     </div>
                 </div>
@@ -444,7 +441,7 @@
                         <a href="https://t.me/chef_food_xiva_bot" target="_blank" rel="noopener"
                             class="text-accent hover:opacity-80 flex items-center gap-1.5 transition-opacity">
                             <span data-i18n="proj_demo">Demo &amp; Tafsilot</span>
-                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            <i class="fa-solid fa-arrow-right text-[10px] arrow-nudge"></i>
                         </a>
                     </div>
                 </div>
@@ -489,7 +486,7 @@
                         <a href="https://bitiruvchi-lenta-premium.vercel.app/" target="_blank" rel="noopener"
                             class="text-accent hover:opacity-80 flex items-center gap-1.5 transition-opacity">
                             <span data-i18n="proj_demo">Demo &amp; Tafsilot</span>
-                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            <i class="fa-solid fa-arrow-right text-[10px] arrow-nudge"></i>
                         </a>
                     </div>
                 </div>
@@ -534,7 +531,7 @@
                         <a href="https://chef-food-khiva.vercel.app/" target="_blank" rel="noopener"
                             class="text-accent hover:opacity-80 flex items-center gap-1.5 transition-opacity">
                             <span data-i18n="proj_demo">Demo &amp; Tafsilot</span>
-                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            <i class="fa-solid fa-arrow-right text-[10px] arrow-nudge"></i>
                         </a>
                     </div>
                 </div>
@@ -543,7 +540,7 @@
         </section>
 
         <!-- Education & Achievements Section -->
-        <section id="education" class="scroll-mt-24 space-y-6">
+        <section id="education" class="scroll-mt-24 space-y-6 reveal">
             <div class="space-y-1">
                 <span data-i18n="edu_badge"
                     class="text-[11px] font-semibold text-accent tracking-[0.14em] uppercase">AKADEMIK &amp;
@@ -636,7 +633,7 @@
                                     <h4 data-i18n="ach_1_title"
                                         class="text-ink font-semibold text-sm group-hover:text-accent transition-colors">
                                         3rd Place — National AI Hackathon: Khorezm</h4>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-faint-ink"></i>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-faint-ink external-nudge"></i>
                                 </div>
                                 <p data-i18n="ach_1_desc" class="text-xs text-muted-ink mt-1">Jamoaviy sun'iy
                                     intellekt tanlovida sovrinli 3-o'rin va maxsus sertifikat.</p>
@@ -670,7 +667,7 @@
                                     <h4 data-i18n="ach_3_title"
                                         class="text-ink font-semibold text-sm group-hover:text-accent transition-colors">
                                         Active Participation on Hackathons and Ideatons</h4>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-faint-ink"></i>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-faint-ink external-nudge"></i>
                                 </div>
                                 <p data-i18n="ach_3_desc" class="text-xs text-muted-ink mt-1">Turli xil xakatonlar
                                     va ideatonlarda faol ishtirok etib, innovatsion g'oyalar taqdim etganman.</p>
@@ -682,7 +679,7 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="scroll-mt-24">
+        <section id="contact" class="scroll-mt-24 reveal">
             <div class="cozy-card rounded-3xl p-6 sm:p-10">
                 <div class="max-w-3xl mx-auto text-center space-y-5">
                     <span data-i18n="contact_badge"
